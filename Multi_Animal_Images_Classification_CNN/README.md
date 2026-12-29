@@ -1,46 +1,26 @@
 # Multi Animal Images Classification CNN
 
-This project builds and runs an image classification app for five animal classes:
-- cat
-- cow
-- deep
-- dog
-- lion
+A five-class animal classifier built from a trained TensorFlow/Keras convolutional neural network. The supported labels are cat, cow, deer, dog and lion.
 
-## Project files
-- `app.py` — Streamlit web app
-- `convert_from_scratch_with_augmentation.keras` — model used by the app
-- `requirements.txt` — project dependencies
+## Files
 
-## Setup
+- `app.py` — Streamlit interface
+- `animal_inference.py` — input validation and CNN inference
+- `convert_from_scratch_with_augmentation.keras` — original trained model
+- `Multi_Animals_Images_Classification_CNN.ipynb` — original training notebook
+- `requirements.txt` — app dependencies
 
-Use Python 3.10, 3.11, or 3.12. TensorFlow is not compatible with
-Python 3.14. Create a fresh virtual environment:
+From the repository root, create and activate a Python 3.11 or 3.12 virtual environment, then run:
 
 ```bash
-cd /path/to/Multi_Animal_Images_Classification_CNN
-python -m venv venv
-source venv/bin/activate
+python -m pip install -r Multi_Animal_Images_Classification_CNN/requirements.txt
+python -m streamlit run Multi_Animal_Images_Classification_CNN/app.py
 ```
 
-On Windows, activate it with `venv\Scripts\activate` instead.
+The app loads the bundled native Keras model on the first prediction. No training or API key is needed. Upload a JPG, PNG or WEBP image and press **Classify animal**. Predictions remain visible on reruns until the uploaded image changes.
 
-Install dependencies:
+The CNN accepts raw RGB pixels resized to its saved input dimensions; its internal rescaling layer handles normalization. The model scores are not calibrated confidence estimates and are restricted to five classes. It can assign a high score to unfamiliar images. The original notebook reports 56% test accuracy; this is a historical result, not accuracy independently measured by the app.
 
-```powershell
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+The training notebook uses the Kaggle dataset `miadul/animal-image-classification-5-species`. Verify the dataset's usage terms before redistributing it. Its final optional Gradio demo requires Gradio to be installed separately and uses the saved native Keras model, not the legacy pickle. Run the notebook from this directory so it can import `animal_inference.py`.
 
-## Run the app
-
-```powershell
-streamlit run app.py
-```
-
-Then open the local URL shown by Streamlit in the browser.
-
-## Notes
-- The app loads `convert_from_scratch_with_augmentation.keras` from the project directory.
-- The model expects RGB images and resizes them to its saved input size automatically.
-- The app validates the model shape and gives a readable Streamlit error if a dependency or model file is missing.
+For compatibility testing see the [repository's test instructions](../README.md#regression-tests).

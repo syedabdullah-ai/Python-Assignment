@@ -1,0 +1,12 @@
+# Local Python / Jupyter artifacts (existing tracked coursework is preserved)
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.pytest_cache/
+.venv-*/

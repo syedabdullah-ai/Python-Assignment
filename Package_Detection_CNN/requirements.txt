@@ -1,5 +1,5 @@
-streamlit
-ultralytics
-opencv-python-headless
+streamlit>=1.52,<2
+ultralytics>=8.3,<9
+numpy
 pandas
-pillow
+pillow>=10
